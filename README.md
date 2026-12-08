@@ -1,51 +1,41 @@
-# BacaKu — Vercel Container + Supabase PostgreSQL
+BacaKu — Aplikasi Membaca Inklusif
+BacaKu adalah aplikasi web untuk membantu pengguna membaca buku cetak maupun digital dengan OCR, pembaca suara (Text-to-Speech), dan pelacakan telunjuk. Antarmuka dirancang agar nyaman digunakan melalui ponsel.
+Fitur utama
+- Registrasi, login, dan profil pengguna.
+- Perpustakaan buku serta pengelolaan buku dan pengguna oleh admin.
+- Membaca teks dengan suara, sorotan kata, pengaturan kecepatan, dan riwayat membaca.
+- Scan halaman menggunakan kamera dan OCR.
+- Unggah PDF, Word (.docx), TXT, serta foto JPG/PNG/WEBP untuk diubah menjadi teks.
+- Pelacakan telunjuk melalui kamera; pengguna juga dapat mengetuk kotak kata pada layar sebagai alternatif.
+Teknologi
+Node.js, JavaScript, HTML/CSS, PostgreSQL (Supabase), MediaPipe Hands, Tesseract.js, PDF.js, Mammoth.js, dan Web Speech API.
+Menjalankan secara lokal
+1. Gunakan Node.js 20 atau lebih baru.
+2. Salin .env.example menjadi .env, lalu isi DATABASE_URL, ADMIN_EMAIL, dan ADMIN_PASSWORD.
+3. Jalankan npm install.
+4. Jalankan npm start.
+5. Buka http://localhost:3000.
+Kamera memerlukan izin browser dan koneksi HTTPS saat diakses dari perangkat lain. Untuk pengujian di komputer, localhost dapat digunakan.
+Deployment
+- Database: Supabase PostgreSQL. Jalankan schema.sql di SQL Editor jika tabel belum tersedia.
+- Hosting: Vercel Container. Atur environment variables DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, NODE_ENV=production, dan PORT=3000.
+- Jangan commit file .env atau membagikan connection string/password.
+Batas unggah
+- Ukuran berkas di sisi pengguna maksimal 25 MB.
+- Scan menyimpan hasil ekstraksi teks ke riwayat pengguna (bukan mengunggah file mentah ke database).
+- PDF hasil scan dapat diproses dengan OCR untuk maksimal 10 halaman pertama.
+- Untuk buku yang ditambahkan admin, PDF harus memiliki teks digital; DOCX dan TXT juga didukung.
+- Batas isi buku mengikuti batas request aplikasi/Vercel. Dokumen yang sangat besar perlu diperkecil atau dibagi.
+Tim pengembang
+Isi bagian berikut sesuai data kelompok.
+Nama anggota	NIM	Deskripsi kontribusi
+[Nama anggota 1]	[NIM]	[Contoh: pengembangan antarmuka dan desain UI/UX]
+[Nama anggota 2]	[NIM]	[Contoh: pengembangan backend dan database]
+[Nama anggota 3]	[NIM]	[Contoh: integrasi OCR, text-to-speech, dan finger tracking]
+[Nama anggota 4]	[NIM]	[Contoh: pengujian aplikasi dan dokumentasi]
 
-Versi ini mempertahankan frontend dan endpoint API BacaKu, tetapi mengganti penyimpanan lokal `data.json` menjadi PostgreSQL Supabase agar data tetap tersimpan ketika container Vercel berhenti atau dibuat ulang.
 
-## Persiapan Supabase
+Ganti nama, NIM, dan kontribusi contoh di atas dengan data anggota kelompok yang sebenarnya. Tambahkan atau hapus baris sesuai jumlah anggota.
 
-1. Buat project Supabase.
-2. Jalankan isi `schema.sql` di SQL Editor (tabel yang sama juga dibuat otomatis saat server pertama kali berjalan).
-3. Ambil connection string dari **Connect → Direct → Session pooler → URI**. Gunakan host pooler IPv4 dan port `5432`.
-4. Simpan connection string sebagai environment variable `DATABASE_URL`. Jangan letakkan di frontend atau commit ke Git.
-
-## Environment variables di Vercel
-
-Tambahkan pada Project → Settings → Environment Variables:
-
-- `DATABASE_URL`: connection string Supabase Session Pooler (URI lengkap).
-- `ADMIN_EMAIL`: email akun admin pertama, misalnya `admin@bacaku.local`.
-- `ADMIN_PASSWORD`: password admin pertama, minimal 8 karakter dan kuat.
-- `NODE_ENV`: `production`.
-- `PORT`: `3000`.
-
-Akun admin hanya dibuat saat email tersebut belum ada di database. Mengubah `ADMIN_PASSWORD` setelah akun dibuat tidak otomatis mengganti password akun yang sudah ada.
-
-## Deploy ke Vercel
-
-1. Unggah isi folder proyek ini ke repository GitHub (folder `bacaku` harus menjadi root repository).
-2. Import repository di Vercel.
-3. Pastikan Vercel mendeteksi `Dockerfile.vercel` sebagai Container runtime. Jika tidak, pilih Framework Preset **Container**.
-4. Tambahkan environment variables di atas untuk Production (dan Preview bila diperlukan).
-5. Deploy.
-6. Uji `/healthz`, registrasi, login, admin, buku, scan, dan riwayat.
-
-Container runtime Vercel masih beta dan mengikuti batas serta penagihan Vercel Functions. Lihat dokumentasi resmi Vercel sebelum dipakai untuk produksi.
-
-## Catatan batas unggah
-
-Endpoint unggah/tambah/edit buku menerima request body maksimal sekitar 4 MiB pada versi ini agar sesuai dengan batas request Vercel. Buku yang lebih besar perlu dipindahkan ke Supabase Storage/direct upload pada tahap berikutnya. Fitur scan membatasi teks riwayat hingga 100.000 karakter, sama seperti versi awal.
-
-## Data lama
-
-ZIP sumber yang diperiksa tidak menyertakan `data.json`, sehingga saat database masih kosong aplikasi membuat akun admin awal dan menambahkan delapan buku contoh. Jika folder lokal di komputer memiliki `data.json` yang berisi data penting, jangan hapus atau timpa file itu; data perlu diimpor terpisah.
-
-## Pengujian lokal
-
-1. Instal Node.js 20 atau lebih baru.
-2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD`.
-3. Jalankan `npm install`.
-4. Jalankan `npm start`.
-5. Buka `http://localhost:3000/healthz` dan `http://localhost:3000`.
-
-Jangan pernah mengunggah `.env` ke GitHub atau mengirim connection string kepada siapa pun.
+Catatan penggunaan
+Pastikan pencahayaan cukup, halaman buku rata, dan kamera tidak bergerak saat melakukan scan. Untuk pelacakan telunjuk, arahkan telunjuk ke kotak kata dan tahan sesaat. Akurasi dipengaruhi kamera, cahaya, jarak, posisi tangan, serta kemampuan perangkat; jika pelacakan kurang stabil, ketuk kotak kata pada layar.

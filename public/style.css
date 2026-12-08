@@ -66,7 +66,9 @@ body.hc .hero{background:var(--soft)}
 .read *{font-family:inherit}
 .s.son{background:rgba(255,255,255,.35);border-radius:6px}
 .w{border-radius:4px;padding:1px 0}.w.won{background:var(--hl,#FFC933);color:#111;box-shadow:0 0 0 2px var(--hl,#FFC933)}
-.s{cursor:pointer}
+.s{display:inline;border:0;padding:0;margin:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:left;white-space:normal;cursor:pointer;touch-action:manipulation}.s:focus-visible{outline:3px solid #FF9800;outline-offset:2px;border-radius:5px}
+.upload-card{border:2px dashed var(--pri);background:var(--soft)}.upload-button{display:inline-flex;align-items:center;gap:7px;min-height:44px}
+button,.opt,.btn,.nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ctrl{display:flex;justify-content:center;align-items:center;gap:22px;margin:16px 0}
 .pg{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.8rem;font-weight:600}
 input[type=range]{width:100%;accent-color:var(--pri)}
@@ -77,7 +79,8 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 .note{background:#FFF7DD;border:1.5px solid #F0D98A;color:#5b4800;border-radius:14px;padding:11px 13px;font-size:.78rem;line-height:1.5;margin:12px 0}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-size:.78rem}
 .badge{background:var(--soft);color:var(--pri);border-radius:999px;padding:2px 9px;font-size:.68rem;font-weight:700}
-.kbd{display:inline-block;border:1.5px solid var(--line);border-radius:7px;padding:0 7px;font-weight:600}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#0B2A5B;color:#fff;font-size:.8rem;padding:10px 16px;border-radius:12px;max-width:340px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;text-align:center}#toast.show{opacity:1}
 #busy{position:fixed;inset:0;background:rgba(11,42,91,.6);display:none;place-items:center;z-index:20;color:#fff;font-weight:600;text-align:center;padding:20px}#busy.on{display:grid}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+@media(max-width:380px){main{padding:16px 14px}.dock{gap:4px;padding:12px 5px}.dock>button{min-width:64px;font-size:.64rem}.opt{padding:9px 12px;font-size:.74rem}.pg{gap:8px}.pg .opt{padding:8px 10px}}
