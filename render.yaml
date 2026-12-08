@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bacaku
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@bacaku.local
+    disk:
+      name: bacaku-data
+      mountPath: /data
+      sizeGB: 1
