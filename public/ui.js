@@ -5,7 +5,7 @@ const PDFJS = '/vendor/pdf.min.js', PDFW = '/vendor/pdf.worker.min.js';
 const MAMMOTH = 'https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js';
 const THEMES = [['#DCEBFF', '#0B2A5B', 'Biru'], ['#0B2A5B', '#FFFFFF', 'Biru tua'], ['#1F2937', '#F9FAFB', 'Gelap'], ['#FFFFFF', '#111111', 'Putih'], ['#111827', '#FDE68A', 'Hitam dan kuning'], ['#F3E9D2', '#2B2416', 'Krem']];
 const HLS = ['#FFC933', '#4ADE80', '#60A5FA', '#C084FC', '#F9A8D4'], FONTS = ['Poppins', 'Lexend', 'Georgia', 'Verdana'];
-const TITLES = { welcome: 'BacaKu. Membaca tanpa batas.', login: 'Halaman masuk.', register: 'Halaman daftar.', adash: 'Dasbor admin.', abooks: 'Kelola buku.', abform: 'Form buku.', ausers: 'Kelola pengguna.', auform: 'Form pengguna.', home: 'Beranda.', lib: 'Perpustakaan.', detail: 'Detail buku.', cam: 'Pindai buku dengan kamera.', read: 'Pembaca.', hist: 'Riwayat membaca.', profile: 'Profil.', acc: 'Pengaturan aksesibilitas dan suara.', data: 'Data diri.', pass: 'Ubah password.', help: 'Bantuan.', about: 'Tentang BacaKu.', admin: 'Kelola buku dan pengguna.' };
+const TITLES = { welcome: 'BacaKu. Membaca tanpa batas.', login: 'Halaman masuk.', register: 'Halaman daftar.', adash: 'Dasbor admin.', abooks: 'Kelola buku.', abform: 'Form buku.', ausers: 'Kelola pengguna.', auform: 'Form pengguna.', home: 'Beranda.', lib: 'Perpustakaan.', detail: 'Detail buku.', cam: 'Halaman pindai. Tekan tombol kamera untuk memulai.', read: 'Pembaca.', hist: 'Riwayat membaca.', profile: 'Profil.', acc: 'Pengaturan aksesibilitas dan suara.', data: 'Data diri.', pass: 'Ubah password.', help: 'Bantuan.', about: 'Tentang BacaKu.', admin: 'Kelola buku dan pengguna.' };
 const NAVU = { home: 'Beranda', lib: 'Perpustakaan', hist: 'Riwayat', profile: 'Profil' }, NAVA = { adash: 'Dasbor', abooks: 'Buku', ausers: 'Pengguna', profile: 'Profil' };
 const isAdmin = () => !!S.user && S.user.role === 'admin', navFor = () => isAdmin() ? NAVA : NAVU;
 const ADMV = ['adash', 'abooks', 'abform', 'ausers', 'auform'], USRV = ['home', 'lib', 'detail', 'cam', 'read', 'hist'];
@@ -44,11 +44,11 @@ const V = {
     return `${head('Detail Buku')}<div style="display:flex;gap:16px"><div style="width:120px;flex:none">${cover(b)}</div><div><h2 style="line-height:1.3">${esc(b.title)}</h2><p>${esc(b.category)}</p></div></div><p style="margin:16px 0">${esc(b.author ? 'Karya ' + b.author + '.' : '')} Buku ini bisa dibacakan halaman demi halaman dengan sorotan kata.</p><button class="btn" data-open="${esc(b.id)}">${h ? 'Lanjutkan (halaman ' + (h.page + 1) + ')' : 'Mulai Membaca'}</button>${h ? `<div style="height:10px"></div><button class="btn ghost" data-open="${esc(b.id)}" data-fresh="1">Mulai dari awal</button>` : ''}<div class="info"><div><p>Penulis</p><h3>${esc(b.author || '-')}</h3></div><div><p>Kategori</p><h3>${esc(b.category)}</h3></div><div><p>Halaman</p><h3>${b.pageCount}</h3></div></div>`;
   },
   cam() {
-    return `${head('Pindai Buku')}<p style="margin-bottom:12px">Arahkan kamera ke halaman buku. Setelah teks muncul, arahkan telunjuk ke kata yang ingin dibaca dan tahan sebentar.</p><div class="cam" id="camwrap"><video id="vid" playsinline muted aria-label="Pratinjau kamera"></video><canvas id="ov" aria-label="Ketuk kotak kata untuk membacanya"></canvas><div class="frame"></div><div class="pill">Arahkan telunjuk ke kata</div></div><div class="stat" id="stat" role="status">Gunakan tombol kamera untuk memulai.</div><div class="dock"><button data-act="readscan" aria-label="Buka hasil pindai">${ic('txt')}Hasil Pindai</button><button class="shutter" data-act="shutter" aria-label="Mulai kamera atau pindai ulang">${ic('cam', 'width:30px;height:30px')}</button><button data-act="camflip" aria-label="Ganti kamera">${ic('flip')}Ganti Kamera</button></div><div class="wrap" style="margin-top:14px"><button class="opt" id="bmode" data-act="mode">${modeLabel()}</button><button class="opt" data-act="readpage">Baca seluruh halaman</button><button class="opt" data-act="camstop">Berhenti</button><button class="opt upload-button" data-act="upfile">${ic('txt')} Unggah berkas dari HP</button><input type="file" id="scanf" accept="image/*,.pdf,.txt,.docx" hidden aria-label="Pilih berkas untuk dibaca"></div><div class="note">Berkas yang didukung: PDF, Word (.docx), TXT, dan foto JPG/PNG/WEBP. Hasil unggahan diproses untuk mengambil teks lalu disimpan di Riwayat Scan akunmu. Saat memakai kamera, pastikan halaman terang dan rata. Arahkan telunjuk saja ke kata dan tahan sekitar satu detik. Jika pelacakan jari kurang stabil, ketuk kotak kata pada layar.</div>`;
+    return `${head('Pindai Buku')}<p style="margin-bottom:12px">Arahkan kamera ke halaman buku. Setelah teks muncul, arahkan telunjuk atau ketuk satu kata untuk mendengarkan kata itu saja.</p><div class="cam" id="camwrap"><video id="vid" playsinline muted aria-label="Pratinjau kamera"></video><canvas id="ov" aria-label="Ketuk kotak kata untuk membacanya"></canvas><div class="frame"></div><div class="pill">Arahkan telunjuk ke kata</div></div><div class="stat" id="stat" role="status">Gunakan tombol kamera untuk memulai.</div><div class="dock"><button data-act="readscan" aria-label="Buka hasil pindai">${ic('txt')}Hasil Pindai</button><button class="shutter" data-act="shutter" aria-label="Mulai kamera atau pindai ulang">${ic('cam', 'width:30px;height:30px')}</button><button data-act="camflip" aria-label="Ganti kamera">${ic('flip')}Ganti Kamera</button></div><div class="wrap" style="margin-top:14px"><button class="opt" id="bmode" data-act="mode">${modeLabel()}</button><button class="opt" data-act="readpage">Baca seluruh halaman</button><button class="opt" data-act="camstop">Berhenti</button><button class="opt upload-button" data-act="upfile">${ic('txt')} Unggah berkas dari HP</button><input type="file" id="scanf" accept="image/*,.pdf,.txt,.docx" hidden aria-label="Pilih berkas untuk dibaca"></div><div class="note">Berkas yang didukung: PDF, Word (.docx), TXT, dan foto JPG/PNG/WEBP. Hasil unggahan akan dibuka pada halaman pembaca. Saat memakai kamera, pastikan halaman terang dan rata. Arahkan telunjuk saja ke kata dan tahan sekitar satu detik. Jika pelacakan jari kurang stabil, ketuk kotak kata pada layar.</div>`;
   },
   read() {
     const th = THEMES[set.theme];
-    return `${head(D.title)}<div class="read" id="read" style="--rbg:${th[0]};--rink:${th[1]};--rs:${set.rs};--ff:${FONTS[set.font]};--hl:${HLS[set.hl]}" aria-label="Isi bacaan">${pageHtml()}</div><div class="pg"><button class="opt" data-act="pgprev">Sebelumnya</button><span id="pgl">Halaman ${D.page + 1} dari ${D.pages.length}</span><button class="opt" data-act="pgnext">Berikutnya</button></div><p style="margin-top:12px">${ic('ear', 'width:16px;height:16px;vertical-align:middle')} Kata aktif: <b id="curw" aria-live="polite">-</b></p><div class="ctrl"><button class="rnd" data-act="sprev" aria-label="Kalimat sebelumnya">${ic('prev')}</button><button class="rnd big" id="pp" data-act="toggle" aria-label="Putar">${ic('play', 'width:30px;height:30px')}</button><button class="rnd" data-act="snext" aria-label="Kalimat berikutnya">${ic('next')}</button></div><div class="card" style="padding:16px"><h3>Kecepatan Suara</h3><input type="range" data-set="rate" min="0.5" max="1.5" step="0.05" value="${set.rate}" aria-label="Kecepatan suara"><h3 style="margin:12px 0 8px">Mode Baca</h3><div class="wrap">${[['teks', 'Teks'], ['highlight', 'Highlight'], ['kata', 'Per Kata']].map(m => `<button class="opt ${set.rmode === m[0] ? 'on' : ''}" data-rm="${m[0]}" aria-pressed="${set.rmode === m[0]}">${m[1]}</button>`).join('')}</div></div><p style="margin-top:10px">Ketuk kalimat untuk mulai dari sana. Gunakan tombol putar/jeda dan tombol halaman untuk mengatur bacaan.</p>`;
+    return `${head(D.title)}<div class="read" id="read" style="--rbg:${th[0]};--rink:${th[1]};--rs:${set.rs};--ff:${FONTS[set.font]};--hl:${HLS[set.hl]}" aria-label="Isi bacaan">${pageHtml()}</div><div class="pg"><button class="opt" data-act="pgprev">Sebelumnya</button><span id="pgl">Halaman ${D.page + 1} dari ${D.pages.length}</span><button class="opt" data-act="pgnext">Berikutnya</button></div><p style="margin-top:12px">${ic('ear', 'width:16px;height:16px;vertical-align:middle')} Kata aktif: <b id="curw" aria-live="polite">-</b></p><div class="ctrl"><button class="rnd" data-act="sprev" aria-label="Kalimat sebelumnya">${ic('prev')}</button><button class="rnd big" id="pp" data-act="toggle" aria-label="Putar">${ic('play', 'width:30px;height:30px')}</button><button class="rnd" data-act="snext" aria-label="Kalimat berikutnya">${ic('next')}</button></div><div class="card" style="padding:16px"><h3>Kecepatan Suara</h3><input type="range" data-set="rate" min="0.5" max="1.5" step="0.05" value="${set.rate}" aria-label="Kecepatan suara"><h3 style="margin:12px 0 8px">Mode Baca</h3><div class="wrap">${[['teks', 'Teks'], ['highlight', 'Highlight'], ['kata', 'Per Kata']].map(m => `<button class="opt ${set.rmode === m[0] ? 'on' : ''}" data-rm="${m[0]}" aria-pressed="${set.rmode === m[0]}">${m[1]}</button>`).join('')}</div></div><p style="margin-top:10px">Ketuk satu kata untuk mendengarkan kata tersebut saja. Gunakan tombol putar untuk membaca berurutan dan tombol halaman untuk berpindah halaman.</p>`;
   },
   hist() {
     const l = S.hist.filter(h => S.hf === 'all' || h.kind === S.hf);
@@ -105,13 +105,13 @@ function pageHtml() {
   const t = D.pages[D.page] || '';
   D.sents = (t.match(/[^.!?\n]+[.!?]*/g) || [t]).map(x => x.trim()).filter(Boolean).map(x => x.split(/\s+/)).flatMap(ws => { const o = []; for (let i = 0; i < ws.length; i += 25) o.push(ws.slice(i, i + 25)); return o; });
   D.idx = Math.max(0, Math.min(D.idx, D.sents.length - 1));
-  return D.sents.map((ws, i) => `<button class="s" type="button" data-s="${i}" aria-label="Baca mulai kalimat ${i + 1}">${ws.map((w, j) => `<span class="w" data-w="${j}">${esc(w)}</span>`).join(' ')}</button>`).join(' ');
+  return D.sents.map((ws, i) => `<span class="s" data-s="${i}">${ws.map((w, j) => `<button class="w" type="button" data-w="${j}" data-word-s="${i}" data-word-j="${j}" aria-label="Baca kata ${esc(w)}">${esc(w)}</button>`).join(' ')}</span>`).join(' ');
 }
-function mark(s, j, sc) {
+function mark(s, j, sc, forceWord = false) {
   document.querySelectorAll('.son,.won').forEach(e => e.classList.remove('son', 'won'));
   const se = document.querySelector('.s[data-s="' + s + '"]'); if (!se) return;
   if (set.rmode === 'highlight') se.classList.add('son');
-  const w = j >= 0 && set.rmode !== 'teks' ? se.querySelector('.w[data-w="' + j + '"]') : null;
+  const w = j >= 0 && (forceWord || set.rmode !== 'teks') ? se.querySelector('.w[data-w="' + j + '"]') : null;
   if (w) { w.classList.add('won'); const c = $('#curw'); if (c) c.textContent = w.textContent; }
   if (sc !== false) (w || se).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -127,6 +127,18 @@ function play(fs) {
   const SS = D.sents, done = () => { if (D.page < D.pages.length - 1) { D.page++; D.idx = 0; repage(); play(0); } else { P.playing = false; D.idx = 0; upd(); flush(); } };
   if (set.rmode === 'kata') { const items = [], map = []; for (let s = fs; s < SS.length; s++) SS[s].forEach((w, j) => { items.push(w); map.push([s, j]); }); readSeq(items, k => { D.idx = map[k][0]; mark(map[k][0], map[k][1]); }, done); }
   else readSeq(SS.slice(fs).map(x => x.join(' ')), k => { D.idx = fs + k; mark(D.idx, -1); }, done, (k, e) => { if (set.rmode !== 'highlight' || (e.name && e.name !== 'word')) return; const ws = SS[fs + k]; let o = 0, j = 0; for (let i = 0; i < ws.length; i++) { if (o <= e.charIndex) j = i; o += ws[i].length + 1; } mark(fs + k, j, false); });
+}
+function speakSelectedWord(s, j) {
+  const word = D && D.sents && D.sents[s] && D.sents[s][j];
+  if (!word) return;
+  stopRead();
+  P.playing = false;
+  P.t0 = 0;
+  D.idx = s;
+  upd();
+  mark(s, j, true, true);
+  TTS.say(word);
+  flush();
 }
 function pause() { stopRead(); P.playing = false; upd(); flush(); }
 function jump(d) { if (!D) return; D.idx = Math.max(0, Math.min(D.sents.length - 1, D.idx + d)); P.playing ? play(D.idx) : mark(D.idx, -1); }
@@ -215,23 +227,23 @@ async function importScan(f) {
     if (text.length < 5) throw new Error('Teks tidak ditemukan pada berkas ini. Pastikan tulisannya jelas dan cukup terang.');
     if (text.length > SCAN_MAX) { text = text.slice(0, SCAN_MAX); note += ' Teks dipotong sampai ' + SCAN_MAX.toLocaleString('id-ID') + ' karakter.'; }
     const key = 's:' + Date.now().toString(36), pages = splitText(text);
-    busy(1, 'Menyimpan ke riwayat...');
+    busy(1, 'Menyiapkan hasil bacaan...');
     const r = await api('/api/history', { method: 'POST', body: { key, kind: 'scan', title: 'Berkas: ' + f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 40), text, page: 0, idx: 0, total: pages.length, secs: 0 } });
     upsertHist(r.entry); busy(0);
-    const msg = 'Berkas terbaca, ' + pages.length + ' halaman. Tersimpan di riwayat.' + note + ' Tekan tombol putar.'; toast('Berkas tersimpan di Riwayat.' + note); openScan(r.entry, msg);
+    const msg = 'Berkas berhasil dibaca, ' + pages.length + ' halaman.' + note + ' Tekan tombol putar untuk mendengarkan.'; toast('Berkas siap dibaca.' + note); openScan(r.entry, msg);
   } finally { busy(0); if (WORKER) { try { await WORKER.setParameters({ tessedit_pageseg_mode: '6' }); } catch (e) {} } }
 }
 
 /* ===== Event ===== */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-go],[data-back],[data-nav],[data-act],[data-book],[data-open],[data-s],[data-atab],[data-del],[data-deluser],[data-cat],[data-hf],[data-hopen],[data-hdel],[data-rs],[data-theme],[data-hl],[data-font],[data-rm],[data-fm],[data-aedit],[data-anew],[data-uedit],[data-unew]'); if (!t) return; const d = t.dataset;
+  const t = e.target.closest('[data-go],[data-back],[data-nav],[data-act],[data-book],[data-open],[data-word-s],[data-atab],[data-del],[data-deluser],[data-cat],[data-hf],[data-hopen],[data-hdel],[data-rs],[data-theme],[data-hl],[data-font],[data-rm],[data-fm],[data-aedit],[data-anew],[data-uedit],[data-unew]'); if (!t) return; const d = t.dataset;
   try {
     if (d.back !== undefined) goBack();
     else if (d.nav) nav(d.nav);
     else if (d.go) go(d.go);
     else if (d.open) openBook(d.open, !!d.fresh);
     else if (d.book) { S.sel = bookMeta(d.book); go('detail', 'Buku ' + S.sel.title + '. Tekan Mulai Membaca.'); }
-    else if (d.s !== undefined) play(+d.s);
+    else if (d.wordS !== undefined && d.wordJ !== undefined) speakSelectedWord(+d.wordS, +d.wordJ);
     else if (d.atab) { S.atab = d.atab; render(); }
     else if (d.cat) { S.cat = d.cat; render(); }
     else if (d.hf) { S.hf = d.hf; render(); }

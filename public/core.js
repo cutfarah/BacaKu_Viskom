@@ -151,10 +151,15 @@ function attachCanvasTap() {
     if (!rect.width || !rect.height) return;
     const p = { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
     const target = findWord(p);
-    if (target >= 0) { CAM.hover = target; CAM.fired = true; speakTarget(target); status('Kata ' + CAM.words[target].t + ' dibacakan.'); }
+    if (target >= 0) { CAM.hover = target; CAM.fired = true; speakWordTarget(target); status('Kata ' + CAM.words[target].t + ' dibacakan.'); }
   });
 }
 const lineText = l => CAM.words.filter(w => w.l === l).map(w => w.t).join(' ');
+function speakWordTarget(i) {
+  const w = CAM.words[i]; if (!w) return;
+  stopRead(); CAM.reading = false; CAM.active = { word: i };
+  TTS.say(w.t); draw();
+}
 function speakTarget(i) {
   const w = CAM.words[i]; if (!w) return; stopRead(); CAM.reading = false;
   if (set.mode === 'baris') { CAM.active = { line: w.l }; TTS.say(lineText(w.l)); } else { CAM.active = { word: i }; TTS.say(w.t); }
